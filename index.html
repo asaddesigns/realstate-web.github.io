@@ -1,0 +1,3042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Alexandra Sterling - Premier Luxury Real Estate Agent. Find your dream home with personalized service and expert market knowledge.">
+    <meta name="keywords" content="luxury real estate, homes for sale, real estate agent, property listings, dream home">
+    <title>Alexandra Sterling | Luxury Real Estate Agent</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --white: #FFFFFF;
+            --cream: #FAF8F5;
+            --beige: #E8E2D9;
+            --sand: #C4B9A8;
+            --charcoal: #2D2D2D;
+            --charcoal-light: #4A4A4A;
+        }
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .bg-cream { background-color: var(--cream); }
+        .bg-beige { background-color: var(--beige); }
+        .bg-sand { background-color: var(--sand); }
+        .bg-charcoal { background-color: var(--charcoal); }
+        .text-charcoal { color: var(--charcoal); }
+        .text-charcoal-light { color: var(--charcoal-light); }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(45,45,45,0.7) 0%, rgba(45,45,45,0.3) 100%);
+        }
+        
+        .property-card:hover .property-image {
+            transform: scale(1.05);
+        }
+        
+        .btn-primary {
+            background-color: var(--charcoal);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--charcoal-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(45,45,45,0.3);
+        }
+        
+        .btn-outline {
+            border: 2px solid var(--charcoal);
+            color: var(--charcoal);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--charcoal);
+            color: white;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .input-field {
+            border: 1px solid var(--beige);
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus {
+            border-color: var(--charcoal);
+            box-shadow: 0 0 0 3px rgba(45,45,45,0.1);
+        }
+        
+        .trust-badge {
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.9);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--charcoal);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-social {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-social:hover {
+            transform: scale(1.1);
+        }
+        
+        .explore-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .explore-link .arrow {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+        
+        .group:hover .explore-link {
+            gap: 12px;
+            color: #FFFFFF;
+        }
+        
+        .group:hover .explore-link .arrow {
+            transform: translateX(6px);
+        }
+        
+        .explore-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--sand);
+            transition: width 0.3s ease;
+        }
+        
+        .group:hover .explore-link::after {
+            width: 100%;
+        }
+        
+        /* Neighborhood Modal Styles */
+        .neighborhood-modal {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+        
+        .neighborhood-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .neighborhood-modal .modal-content {
+            transform: translateY(50px) scale(0.95);
+            transition: all 0.4s ease;
+        }
+        
+        .neighborhood-modal.active .modal-content {
+            transform: translateY(0) scale(1);
+        }
+        
+        .modal-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .modal-scroll::-webkit-scrollbar-track {
+            background: var(--beige);
+        }
+        
+        .modal-scroll::-webkit-scrollbar-thumb {
+            background: var(--sand);
+            border-radius: 4px;
+        }
+        
+        .modal-scroll::-webkit-scrollbar-thumb:hover {
+            background: var(--charcoal-light);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--beige) 100%);
+        }
+        
+        /* Property Modal Styles */
+        .property-modal {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+        
+        .property-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .property-modal .modal-content {
+            transform: translateY(50px) scale(0.95);
+            transition: all 0.4s ease;
+        }
+        
+        .property-modal.active .modal-content {
+            transform: translateY(0) scale(1);
+        }
+        
+        .gallery-thumbnail {
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-thumbnail:hover,
+        .gallery-thumbnail.active {
+            opacity: 1;
+        }
+        
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--beige) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Book a Call Modal Styles */
+        .book-call-modal {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+        
+        .book-call-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .book-call-modal .modal-content {
+            transform: translateY(50px) scale(0.95);
+            transition: all 0.4s ease;
+        }
+        
+        .book-call-modal.active .modal-content {
+            transform: translateY(0) scale(1);
+        }
+        
+        .calendar-day {
+            transition: all 0.2s ease;
+        }
+        
+        .calendar-day:not(.disabled):hover {
+            background-color: var(--beige);
+            transform: scale(1.05);
+        }
+        
+        .calendar-day.selected {
+            background-color: var(--charcoal) !important;
+            color: white !important;
+        }
+        
+        .calendar-day.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        .time-slot {
+            transition: all 0.2s ease;
+        }
+        
+        .time-slot:hover:not(.disabled) {
+            background-color: var(--charcoal);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .time-slot.selected {
+            background-color: var(--charcoal) !important;
+            color: white !important;
+            ring: 2px solid var(--sand);
+        }
+        
+        .time-slot.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+        
+        .step-indicator {
+            transition: all 0.3s ease;
+        }
+        
+        .step-indicator.active {
+            background-color: var(--charcoal);
+            color: white;
+        }
+        
+        .step-indicator.completed {
+            background-color: var(--sand);
+            color: var(--charcoal);
+        }
+        
+        .booking-step {
+            display: none;
+        }
+        
+        .booking-step.active {
+            display: block;
+            animation: fadeInStep 0.4s ease;
+        }
+        
+        @keyframes fadeInStep {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Legal Page Modal Styles */
+        .legal-modal {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+        
+        .legal-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .legal-modal .modal-content {
+            transform: translateY(50px) scale(0.95);
+            transition: all 0.4s ease;
+        }
+        
+        .legal-modal.active .modal-content {
+            transform: translateY(0) scale(1);
+        }
+        
+        .legal-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: var(--charcoal);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .legal-content p {
+            color: var(--charcoal-light);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+        
+        .legal-content ul {
+            list-style: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .legal-content li {
+            color: var(--charcoal-light);
+            line-height: 1.7;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body class="bg-white text-charcoal">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#" class="font-display text-2xl font-semibold text-white transition-colors duration-300" id="logo">
+                    Alexandra Sterling
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#listings" class="nav-link text-white hover:text-white/80 transition-colors duration-300 nav-text">Listings</a>
+                    <a href="#search" class="nav-link text-white hover:text-white/80 transition-colors duration-300 nav-text">Search</a>
+                    <a href="#about" class="nav-link text-white hover:text-white/80 transition-colors duration-300 nav-text">About</a>
+                    <a href="#neighborhoods" class="nav-link text-white hover:text-white/80 transition-colors duration-300 nav-text">Neighborhoods</a>
+                    
+                    <!-- Social Icons -->
+                    <div class="flex items-center space-x-3">
+                        <a href="https://www.behance.net/abdulasaddesigns" target="_blank" rel="noopener noreferrer" class="nav-social w-8 h-8 flex items-center justify-center text-white hover:text-sand transition-colors duration-300" title="Portfolio">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14h-8.027c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988h-6.466v-14.967h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zm-3.466-8.988h3.584c2.508 0 2.906-3-.312-3h-3.272v3zm3.391 3h-3.391v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/abdul-asad-aabb3220a/" target="_blank" rel="noopener noreferrer" class="nav-social w-8 h-8 flex items-center justify-center text-white hover:text-sand transition-colors duration-300" title="LinkedIn">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/asad_bearddaddy?igsh=azZ0MG9maHAzaGk0&utm_source=qr" target="_blank" rel="noopener noreferrer" class="nav-social w-8 h-8 flex items-center justify-center text-white hover:text-sand transition-colors duration-300" title="Instagram">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.pinterest.com/Asad_designs" target="_blank" rel="noopener noreferrer" class="nav-social w-8 h-8 flex items-center justify-center text-white hover:text-sand transition-colors duration-300" title="Pinterest">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/>
+                            </svg>
+                        </a>
+                    </div>
+                    
+                    <a href="#contact" class="bg-white text-charcoal px-6 py-2.5 font-medium hover:bg-cream transition-all duration-300" id="nav-cta">Contact</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+            <div class="px-4 py-6 space-y-4">
+                <a href="#listings" class="block text-charcoal hover:text-charcoal-light">Listings</a>
+                <a href="#search" class="block text-charcoal hover:text-charcoal-light">Search</a>
+                <a href="#about" class="block text-charcoal hover:text-charcoal-light">About</a>
+                <a href="#neighborhoods" class="block text-charcoal hover:text-charcoal-light">Neighborhoods</a>
+                <a href="#contact" class="block bg-charcoal text-white px-6 py-3 text-center font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen min-h-[700px] flex items-center">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80" 
+                 alt="Luxury modern home exterior" 
+                 class="w-full h-full object-cover">
+            <div class="hero-gradient absolute inset-0"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-3xl">
+                <p class="text-white/80 text-sm tracking-[0.3em] uppercase mb-4 fade-in">Luxury Real Estate</p>
+                <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white font-medium leading-tight mb-6 fade-in">
+                    Find Your Dream Home in the Perfect Location
+                </h1>
+                <p class="text-white/90 text-lg md:text-xl mb-8 max-w-xl fade-in">
+                    Experience personalized service and expert guidance in your journey to finding the perfect luxury property.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 fade-in">
+                    <button onclick="openBookCallModal()" class="bg-white text-charcoal px-8 py-4 font-medium text-center hover:bg-cream transition-all duration-300 hover:shadow-lg">
+                        Book a Free Consultation
+                    </button>
+                    <a href="#listings" class="border-2 border-white text-white px-8 py-4 font-medium text-center hover:bg-white hover:text-charcoal transition-all duration-300">
+                        View Properties
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="bg-charcoal py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="fade-in">
+                    <p class="font-display text-4xl md:text-5xl text-white mb-2">$250M+</p>
+                    <p class="text-white/60 text-sm uppercase tracking-wider">Sales Volume</p>
+                </div>
+                <div class="fade-in">
+                    <p class="font-display text-4xl md:text-5xl text-white mb-2">15+</p>
+                    <p class="text-white/60 text-sm uppercase tracking-wider">Years Experience</p>
+                </div>
+                <div class="fade-in">
+                    <p class="font-display text-4xl md:text-5xl text-white mb-2">500+</p>
+                    <p class="text-white/60 text-sm uppercase tracking-wider">Homes Sold</p>
+                </div>
+                <div class="fade-in">
+                    <p class="font-display text-4xl md:text-5xl text-white mb-2">98%</p>
+                    <p class="text-white/60 text-sm uppercase tracking-wider">Client Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Listings -->
+    <section id="listings" class="py-20 lg:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <p class="text-charcoal-light text-sm tracking-[0.3em] uppercase mb-4">Curated Selection</p>
+                <h2 class="font-display text-3xl md:text-4xl lg:text-5xl text-charcoal">Featured Properties</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Property Card 1 -->
+                <div class="property-card bg-white shadow-lg overflow-hidden group fade-in cursor-pointer">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" 
+                             alt="Modern luxury villa" 
+                             class="property-image w-full h-full object-cover transition-transform duration-700">
+                        <div class="absolute top-4 left-4 bg-charcoal text-white px-3 py-1 text-sm">Featured</div>
+                        <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur px-4 py-2">
+                            <p class="font-display text-xl font-semibold">$4,250,000</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl mb-2">Modern Estate in Beverly Hills</h3>
+                        <p class="text-charcoal-light mb-4">1247 Summit Drive, Beverly Hills</p>
+                        <div class="flex justify-between text-sm text-charcoal-light border-t border-beige pt-4">
+                            <span>5 Beds</span>
+                            <span>6 Baths</span>
+                            <span>8,500 sqft</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property Card 2 -->
+                <div class="property-card bg-white shadow-lg overflow-hidden group fade-in cursor-pointer">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" 
+                             alt="Contemporary home" 
+                             class="property-image w-full h-full object-cover transition-transform duration-700">
+                        <div class="absolute top-4 left-4 bg-sand text-charcoal px-3 py-1 text-sm">New Listing</div>
+                        <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur px-4 py-2">
+                            <p class="font-display text-xl font-semibold">$3,875,000</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl mb-2">Contemporary Pacific Palisades</h3>
+                        <p class="text-charcoal-light mb-4">892 Ocean View Lane</p>
+                        <div class="flex justify-between text-sm text-charcoal-light border-t border-beige pt-4">
+                            <span>4 Beds</span>
+                            <span>5 Baths</span>
+                            <span>6,200 sqft</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property Card 3 -->
+                <div class="property-card bg-white shadow-lg overflow-hidden group fade-in cursor-pointer">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80" 
+                             alt="Elegant mansion" 
+                             class="property-image w-full h-full object-cover transition-transform duration-700">
+                        <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur px-4 py-2">
+                            <p class="font-display text-xl font-semibold">$7,950,000</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl mb-2">Bel Air Architectural Masterpiece</h3>
+                        <p class="text-charcoal-light mb-4">10550 Bellagio Road</p>
+                        <div class="flex justify-between text-sm text-charcoal-light border-t border-beige pt-4">
+                            <span>7 Beds</span>
+                            <span>9 Baths</span>
+                            <span>12,000 sqft</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 fade-in">
+                <button onclick="openAllPropertiesModal()" class="btn-outline inline-block px-8 py-4 font-medium">View All Properties</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Search -->
+    <section id="search" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <p class="text-charcoal-light text-sm tracking-[0.3em] uppercase mb-4">Find Your Home</p>
+                <h2 class="font-display text-3xl md:text-4xl lg:text-5xl text-charcoal">Property Search</h2>
+            </div>
+            
+            <div class="bg-cream p-8 lg:p-12 shadow-xl fade-in">
+                <form id="search-form" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-charcoal mb-2">Location</label>
+                        <select class="input-field w-full px-4 py-3 bg-white focus:outline-none">
+                            <option>All Locations</option>
+                            <option>Beverly Hills</option>
+                            <option>Bel Air</option>
+                            <option>Pacific Palisades</option>
+                            <option>Malibu</option>
+                            <option>Hollywood Hills</option>
+                            <option>Brentwood</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-charcoal mb-2">Property Type</label>
+                        <select class="input-field w-full px-4 py-3 bg-white focus:outline-none">
+                            <option>All Types</option>
+                            <option>Single Family</option>
+                            <option>Condo</option>
+                            <option>Penthouse</option>
+                            <option>Estate</option>
+                            <option>Land</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-charcoal mb-2">Price Range</label>
+                        <select class="input-field w-full px-4 py-3 bg-white focus:outline-none">
+                            <option>Any Price</option>
+                            <option>$1M - $2M</option>
+                            <option>$2M - $5M</option>
+                            <option>$5M - $10M</option>
+                            <option>$10M - $20M</option>
+                            <option>$20M+</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-charcoal mb-2">Bedrooms</label>
+                        <select class="input-field w-full px-4 py-3 bg-white focus:outline-none">
+                            <option>Any</option>
+                            <option>2+</option>
+                            <option>3+</option>
+                            <option>4+</option>
+                            <option>5+</option>
+                            <option>6+</option>
+                        </select>
+                    </div>
+                </form>
+                
+                <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+                    <button type="submit" class="btn-primary text-white px-10 py-4 font-medium">Search Properties</button>
+                    <button type="button" class="text-charcoal-light hover:text-charcoal transition-colors font-medium">Advanced Search</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Agent Bio -->
+    <section id="about" class="py-20 lg:py-28 bg-charcoal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="relative fade-in">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80" 
+                         alt="Alexandra Sterling - Luxury Real Estate Agent" 
+                         class="w-full h-[500px] lg:h-[600px] object-cover">
+                    <div class="absolute -bottom-6 -right-6 bg-sand p-8 hidden lg:block">
+                        <p class="font-display text-4xl text-charcoal">15+</p>
+                        <p class="text-charcoal text-sm">Years of Excellence</p>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <p class="text-sand text-sm tracking-[0.3em] uppercase mb-4">Meet Your Agent</p>
+                    <h2 class="font-display text-3xl md:text-4xl lg:text-5xl text-white mb-6">Alexandra Sterling</h2>
+                    <p class="text-white/80 text-lg mb-6 leading-relaxed">
+                        With over 15 years of experience in luxury real estate, I've helped hundreds of clients find their perfect homes in Los Angeles' most prestigious neighborhoods.
+                    </p>
+                    <p class="text-white/80 mb-8 leading-relaxed">
+                        My approach combines deep market expertise with personalized service, ensuring each client receives the attention and guidance they deserve. From first-time buyers to seasoned investors, I'm committed to making your real estate journey seamless and successful.
+                    </p>
+                    
+                    <!-- Trust Badges -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+                        <div class="trust-badge p-4 text-center">
+                            <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center">
+                                <svg class="w-8 h-8 text-charcoal" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                </svg>
+                            </div>
+                            <p class="text-xs text-charcoal font-medium">Top Producer</p>
+                        </div>
+                        <div class="trust-badge p-4 text-center">
+                            <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center">
+                                <svg class="w-8 h-8 text-charcoal" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <p class="text-xs text-charcoal font-medium">Certified Luxury</p>
+                        </div>
+                        <div class="trust-badge p-4 text-center">
+                            <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center">
+                                <svg class="w-8 h-8 text-charcoal" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0z"/>
+                                </svg>
+                            </div>
+                            <p class="text-xs text-charcoal font-medium">NAR Member</p>
+                        </div>
+                        <div class="trust-badge p-4 text-center">
+                            <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center">
+                                <svg class="w-8 h-8 text-charcoal" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <p class="text-xs text-charcoal font-medium">5-Star Reviews</p>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="inline-block bg-white text-charcoal px-8 py-4 font-medium hover:bg-cream transition-all duration-300">
+                        Schedule a Meeting
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 lg:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <p class="text-charcoal-light text-sm tracking-[0.3em] uppercase mb-4">Client Stories</p>
+                <h2 class="font-display text-3xl md:text-4xl lg:text-5xl text-charcoal">What Clients Say</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 shadow-lg fade-in">
+                    <div class="flex mb-4">
+                        <svg class="w-5 h-5 text-sand" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                        <svg class="w-5 h-5 text-sand" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                        <svg class="w-5 h-5 text-sand" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                        <svg class="w-5 h-5 text-sand" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                        <svg class="w-5 h-5 text-sand" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                    </div>
+                    <p class="text-charcoal-light mb-6 italic leading-relaxed">
+                        "Alexandra made our home buying experience absolutely seamless. Her knowledge of the Beverly Hills market is unmatched, and she found us our dream home within weeks."
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" 
+                             alt="Michael Chen" 
+                             class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <p class="font-medium text-charcoal">Michael Chen</p>
+                            <p class="text-sm text-charcoal-light">Beverly Hills Homeowner</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 shadow-lg fade-in">
+                    <div class="flex mb-4">
+                        <svg class="w-5 h-5 text-sand" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                        <svg class="w-5 h-5 text-sand" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                        <svg class="w-5 h-5 text-sand" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                        <svg class="w-5 h-5 text-sand" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                        <svg class="w-5 h-5 text-sand" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                    </div>
+                    <p class="text-charcoal-light mb-6 italic leading-relaxed">
+                        "We sold our Malibu property for 15% above asking price thanks to Alexandra's strategic marketing and negotiation skills. She's truly exceptional at what she does."
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" 
+                             alt="Sarah Mitchell" 
+                             class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <p class="font-medium text-charcoal">Sarah Mitchell</p>
+                            <p class="text-sm text-charcoal-light">Malibu Seller</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-8 shadow-lg fade-in">
+                    <div class="flex mb-4">
+                        <svg class="w-5 h-5 text-sand" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                        <svg class="w-5 h-5 text-sand" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                        <svg class="w-5 h-5 text-sand" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                        <svg class="w-5 h-5 text-sand" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                        <svg class="w-5 h-5 text-sand" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                    </div>
+                    <p class="text-charcoal-light mb-6 italic leading-relaxed">
+                        "As an investor, I've worked with many agents. Alexandra stands out for her professionalism, market insight, and ability to find off-market opportunities."
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" 
+                             alt="David Thompson" 
+                             class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <p class="font-medium text-charcoal">David Thompson</p>
+                            <p class="text-sm text-charcoal-light">Real Estate Investor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Neighborhood Guides -->
+    <section id="neighborhoods" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <p class="text-charcoal-light text-sm tracking-[0.3em] uppercase mb-4">Explore Areas</p>
+                <h2 class="font-display text-3xl md:text-4xl lg:text-5xl text-charcoal">Neighborhood Guides</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Neighborhood 1 -->
+                <div class="relative group overflow-hidden h-80 fade-in cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80" 
+                         alt="Beverly Hills" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <h3 class="font-display text-2xl text-white mb-2">Beverly Hills</h3>
+                        <p class="text-white/80 text-sm mb-3">Iconic luxury living with world-class amenities</p>
+                        <span class="explore-link text-sand text-sm font-medium relative">Explore Guide <span class="arrow">→</span></span>
+                    </div>
+                </div>
+                
+                <!-- Neighborhood 2 -->
+                <div class="relative group overflow-hidden h-80 fade-in cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80" 
+                         alt="Bel Air" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <h3 class="font-display text-2xl text-white mb-2">Bel Air</h3>
+                        <p class="text-white/80 text-sm mb-3">Exclusive estates with unparalleled privacy</p>
+                        <span class="explore-link text-sand text-sm font-medium relative">Explore Guide <span class="arrow">→</span></span>
+                    </div>
+                </div>
+                
+                <!-- Neighborhood 3 -->
+                <div class="relative group overflow-hidden h-80 fade-in cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80" 
+                         alt="Pacific Palisades" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <h3 class="font-display text-2xl text-white mb-2">Pacific Palisades</h3>
+                        <p class="text-white/80 text-sm mb-3">Coastal elegance meets suburban charm</p>
+                        <span class="explore-link text-sand text-sm font-medium relative">Explore Guide <span class="arrow">→</span></span>
+                    </div>
+                </div>
+                
+                <!-- Neighborhood 4 -->
+                <div class="relative group overflow-hidden h-80 fade-in cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=80" 
+                         alt="Malibu" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <h3 class="font-display text-2xl text-white mb-2">Malibu</h3>
+                        <p class="text-white/80 text-sm mb-3">Beachfront paradise and celebrity hideaways</p>
+                        <span class="explore-link text-sand text-sm font-medium relative">Explore Guide <span class="arrow">→</span></span>
+                    </div>
+                </div>
+                
+                <!-- Neighborhood 5 -->
+                <div class="relative group overflow-hidden h-80 fade-in cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600&q=80" 
+                         alt="Hollywood Hills" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <h3 class="font-display text-2xl text-white mb-2">Hollywood Hills</h3>
+                        <p class="text-white/80 text-sm mb-3">Dramatic views and architectural marvels</p>
+                        <span class="explore-link text-sand text-sm font-medium relative">Explore Guide <span class="arrow">→</span></span>
+                    </div>
+                </div>
+                
+                <!-- Neighborhood 6 -->
+                <div class="relative group overflow-hidden h-80 fade-in cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80" 
+                         alt="Brentwood" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <h3 class="font-display text-2xl text-white mb-2">Brentwood</h3>
+                        <p class="text-white/80 text-sm mb-3">Family-friendly luxury with top schools</p>
+                        <span class="explore-link text-sand text-sm font-medium relative">Explore Guide <span class="arrow">→</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 lg:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20">
+                <div class="fade-in">
+                    <p class="text-charcoal-light text-sm tracking-[0.3em] uppercase mb-4">Get in Touch</p>
+                    <h2 class="font-display text-3xl md:text-4xl lg:text-5xl text-charcoal mb-6">Book a Free Consultation</h2>
+                    <p class="text-charcoal-light text-lg mb-8 leading-relaxed">
+                        Ready to find your dream home or sell your property? Let's discuss your real estate goals and create a personalized strategy for success.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-charcoal flex items-center justify-center mr-4">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm text-charcoal-light">Phone</p>
+                                <a href="tel:+923192526199" class="font-medium text-charcoal hover:text-charcoal-light transition-colors">+92 319 252 6199</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-charcoal flex items-center justify-center mr-4">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm text-charcoal-light">Email</p>
+                                <p class="font-medium text-charcoal">alexandra@sterlingluxury.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-charcoal flex items-center justify-center mr-4">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm text-charcoal-light">Office</p>
+                                <p class="font-medium text-charcoal">9876 Wilshire Blvd, Beverly Hills, CA 90210</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-3 mt-8">
+                        <!-- Behance -->
+                        <a href="https://www.behance.net/abdulasaddesigns" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-charcoal flex items-center justify-center hover:bg-charcoal-light transition-colors" title="Portfolio">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14h-8.027c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988h-6.466v-14.967h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zm-3.466-8.988h3.584c2.508 0 2.906-3-.312-3h-3.272v3zm3.391 3h-3.391v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/>
+                            </svg>
+                        </a>
+                        <!-- LinkedIn -->
+                        <a href="https://www.linkedin.com/in/abdul-asad-aabb3220a/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-charcoal flex items-center justify-center hover:bg-charcoal-light transition-colors" title="LinkedIn">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/asad_bearddaddy?igsh=azZ0MG9maHAzaGk0&utm_source=qr" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-charcoal flex items-center justify-center hover:bg-charcoal-light transition-colors" title="Instagram">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <!-- Pinterest -->
+                        <a href="https://www.pinterest.com/Asad_designs" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-charcoal flex items-center justify-center hover:bg-charcoal-light transition-colors" title="Pinterest">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <form id="contact-form" class="bg-white p-8 lg:p-10 shadow-xl">
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium text-charcoal mb-2">First Name *</label>
+                                <input type="text" required class="input-field w-full px-4 py-3 bg-white focus:outline-none" placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-charcoal mb-2">Last Name *</label>
+                                <input type="text" required class="input-field w-full px-4 py-3 bg-white focus:outline-none" placeholder="Doe">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-charcoal mb-2">Email *</label>
+                            <input type="email" required class="input-field w-full px-4 py-3 bg-white focus:outline-none" placeholder="john@example.com">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-charcoal mb-2">Phone</label>
+                            <input type="tel" class="input-field w-full px-4 py-3 bg-white focus:outline-none" placeholder="(555) 123-4567">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-charcoal mb-2">I'm interested in *</label>
+                            <select required class="input-field w-full px-4 py-3 bg-white focus:outline-none">
+                                <option value="">Select an option</option>
+                                <option>Buying a home</option>
+                                <option>Selling a home</option>
+                                <option>Both buying and selling</option>
+                                <option>Investment properties</option>
+                                <option>Market consultation</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-charcoal mb-2">Message</label>
+                            <textarea rows="4" class="input-field w-full px-4 py-3 bg-white focus:outline-none resize-none" placeholder="Tell me about your real estate goals..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary w-full text-white py-4 font-medium">
+                            Send Message
+                        </button>
+                        
+                        <p class="text-xs text-charcoal-light text-center mt-4">
+                            By submitting, you agree to receive communication from Alexandra Sterling.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Neighborhood Modal -->
+    <div id="neighborhood-modal" class="neighborhood-modal fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-charcoal/80 backdrop-blur-sm" id="modal-backdrop"></div>
+        
+        <!-- Modal Content -->
+        <div class="modal-content relative bg-white w-full max-w-5xl max-h-[90vh] overflow-hidden shadow-2xl">
+            <!-- Close Button -->
+            <button id="modal-close" class="absolute top-4 right-4 z-10 w-10 h-10 bg-white/90 hover:bg-white flex items-center justify-center transition-colors shadow-lg">
+                <svg class="w-6 h-6 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            
+            <!-- Scrollable Content -->
+            <div class="modal-scroll overflow-y-auto max-h-[90vh]">
+                <!-- Hero Image -->
+                <div class="relative h-72 md:h-96">
+                    <img id="modal-hero-image" src="" alt="" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-8">
+                        <p class="text-sand text-sm tracking-[0.3em] uppercase mb-2">Neighborhood Guide</p>
+                        <h2 id="modal-title" class="font-display text-4xl md:text-5xl text-white"></h2>
+                    </div>
+                </div>
+                
+                <!-- Content -->
+                <div class="p-8 md:p-12">
+                    <!-- Description -->
+                    <p id="modal-description" class="text-charcoal-light text-lg leading-relaxed mb-10"></p>
+                    
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+                        <div class="stat-card p-6 text-center">
+                            <p id="modal-avg-price" class="font-display text-2xl md:text-3xl text-charcoal mb-1"></p>
+                            <p class="text-sm text-charcoal-light">Avg. Home Price</p>
+                        </div>
+                        <div class="stat-card p-6 text-center">
+                            <p id="modal-schools" class="font-display text-2xl md:text-3xl text-charcoal mb-1"></p>
+                            <p class="text-sm text-charcoal-light">School Rating</p>
+                        </div>
+                        <div class="stat-card p-6 text-center">
+                            <p id="modal-walk-score" class="font-display text-2xl md:text-3xl text-charcoal mb-1"></p>
+                            <p class="text-sm text-charcoal-light">Walk Score</p>
+                        </div>
+                        <div class="stat-card p-6 text-center">
+                            <p id="modal-properties" class="font-display text-2xl md:text-3xl text-charcoal mb-1"></p>
+                            <p class="text-sm text-charcoal-light">Active Listings</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Highlights -->
+                    <h3 class="font-display text-2xl text-charcoal mb-6">Neighborhood Highlights</h3>
+                    <div id="modal-highlights" class="grid md:grid-cols-2 gap-4 mb-12">
+                        <!-- Highlights will be inserted here -->
+                    </div>
+                    
+                    <!-- Featured Properties -->
+                    <h3 class="font-display text-2xl text-charcoal mb-6">Featured Properties in This Area</h3>
+                    <div id="modal-properties-grid" class="grid md:grid-cols-2 gap-6 mb-10">
+                        <!-- Properties will be inserted here -->
+                    </div>
+                    
+                    <!-- CTA -->
+                    <div class="bg-cream p-8 text-center">
+                        <h3 class="font-display text-2xl text-charcoal mb-3">Interested in <span id="modal-cta-name"></span>?</h3>
+                        <p class="text-charcoal-light mb-6">Let me help you find your perfect home in this exclusive neighborhood.</p>
+                        <a href="#contact" id="modal-cta-btn" class="inline-block btn-primary text-white px-8 py-4 font-medium">
+                            Schedule a Private Tour
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- All Properties Modal -->
+    <div id="all-properties-modal" class="property-modal fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-charcoal/80 backdrop-blur-sm" id="all-properties-backdrop"></div>
+        
+        <!-- Modal Content -->
+        <div class="modal-content relative bg-white w-full max-w-7xl max-h-[90vh] overflow-hidden shadow-2xl">
+            <!-- Header -->
+            <div class="bg-charcoal p-6 md:p-8 flex justify-between items-center sticky top-0 z-10">
+                <div>
+                    <p class="text-sand text-sm tracking-[0.3em] uppercase mb-1">Luxury Collection</p>
+                    <h2 class="font-display text-2xl md:text-3xl text-white">All Properties</h2>
+                </div>
+                <button id="all-properties-close" class="w-10 h-10 bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Filters -->
+            <div class="bg-cream p-4 md:p-6 border-b border-beige">
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                    <select id="filter-location" class="input-field px-4 py-3 bg-white focus:outline-none text-sm">
+                        <option value="">All Locations</option>
+                        <option value="Beverly Hills">Beverly Hills</option>
+                        <option value="Bel Air">Bel Air</option>
+                        <option value="Pacific Palisades">Pacific Palisades</option>
+                        <option value="Malibu">Malibu</option>
+                        <option value="Hollywood Hills">Hollywood Hills</option>
+                        <option value="Brentwood">Brentwood</option>
+                    </select>
+                    <select id="filter-type" class="input-field px-4 py-3 bg-white focus:outline-none text-sm">
+                        <option value="">All Types</option>
+                        <option value="Single Family">Single Family</option>
+                        <option value="Estate">Estate</option>
+                        <option value="Condo">Condo</option>
+                        <option value="Penthouse">Penthouse</option>
+                    </select>
+                    <select id="filter-price" class="input-field px-4 py-3 bg-white focus:outline-none text-sm">
+                        <option value="">Any Price</option>
+                        <option value="0-3">Under $3M</option>
+                        <option value="3-5">$3M - $5M</option>
+                        <option value="5-10">$5M - $10M</option>
+                        <option value="10+">$10M+</option>
+                    </select>
+                    <select id="filter-beds" class="input-field px-4 py-3 bg-white focus:outline-none text-sm">
+                        <option value="">Any Beds</option>
+                        <option value="3">3+ Beds</option>
+                        <option value="4">4+ Beds</option>
+                        <option value="5">5+ Beds</option>
+                        <option value="6">6+ Beds</option>
+                    </select>
+                    <button id="filter-reset" class="btn-outline px-4 py-3 text-sm font-medium col-span-2 md:col-span-1">
+                        Reset Filters
+                    </button>
+                </div>
+                <div class="mt-4 flex items-center justify-between">
+                    <p id="properties-count" class="text-charcoal-light text-sm">Showing 9 properties</p>
+                    <select id="filter-sort" class="input-field px-4 py-2 bg-white focus:outline-none text-sm w-auto">
+                        <option value="featured">Featured First</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="newest">Newest First</option>
+                        <option value="sqft">Largest First</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Scrollable Properties Grid -->
+            <div class="modal-scroll overflow-y-auto" style="max-height: calc(90vh - 250px);">
+                <div id="all-properties-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 p-6 md:p-8">
+                    <!-- Properties will be inserted here -->
+                </div>
+                
+                <!-- Empty State -->
+                <div id="no-properties" class="hidden p-12 text-center">
+                    <svg class="w-16 h-16 text-beige mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    <h3 class="font-display text-xl text-charcoal mb-2">No Properties Found</h3>
+                    <p class="text-charcoal-light mb-4">Try adjusting your filters to see more results.</p>
+                    <button onclick="resetAllFilters()" class="btn-primary text-white px-6 py-3 font-medium">Reset Filters</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Book a Call Modal -->
+    <div id="book-call-modal" class="book-call-modal fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-charcoal/80 backdrop-blur-sm" id="book-call-backdrop"></div>
+        
+        <!-- Modal Content -->
+        <div class="modal-content relative bg-white w-full max-w-4xl max-h-[90vh] overflow-hidden shadow-2xl">
+            <!-- Header -->
+            <div class="bg-charcoal p-6 md:p-8">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-sand text-sm tracking-[0.3em] uppercase mb-1">Schedule Your</p>
+                        <h2 class="font-display text-2xl md:text-3xl text-white">Free Consultation Call</h2>
+                    </div>
+                    <button id="book-call-close" class="w-10 h-10 bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Step Indicators -->
+                <div class="flex items-center justify-center mt-6 space-x-4">
+                    <div class="flex items-center">
+                        <div id="step-1-indicator" class="step-indicator active w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium">1</div>
+                        <span class="ml-2 text-white/80 text-sm hidden sm:inline">Select Date</span>
+                    </div>
+                    <div class="w-8 h-px bg-white/30"></div>
+                    <div class="flex items-center">
+                        <div id="step-2-indicator" class="step-indicator w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium bg-white/20 text-white/60">2</div>
+                        <span class="ml-2 text-white/60 text-sm hidden sm:inline">Choose Time</span>
+                    </div>
+                    <div class="w-8 h-px bg-white/30"></div>
+                    <div class="flex items-center">
+                        <div id="step-3-indicator" class="step-indicator w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium bg-white/20 text-white/60">3</div>
+                        <span class="ml-2 text-white/60 text-sm hidden sm:inline">Your Details</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scrollable Content -->
+            <div class="modal-scroll overflow-y-auto" style="max-height: calc(90vh - 200px);">
+                <!-- Step 1: Calendar -->
+                <div id="booking-step-1" class="booking-step active p-6 md:p-8">
+                    <h3 class="font-display text-xl text-charcoal mb-6 text-center">Select a Date</h3>
+                    
+                    <!-- Calendar Navigation -->
+                    <div class="flex items-center justify-between mb-6">
+                        <button id="prev-month" class="p-2 hover:bg-beige transition-colors">
+                            <svg class="w-5 h-5 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                            </svg>
+                        </button>
+                        <h4 id="current-month" class="font-display text-lg text-charcoal"></h4>
+                        <button id="next-month" class="p-2 hover:bg-beige transition-colors">
+                            <svg class="w-5 h-5 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <!-- Calendar Grid -->
+                    <div class="mb-6">
+                        <div class="grid grid-cols-7 gap-1 mb-2">
+                            <div class="text-center text-sm font-medium text-charcoal-light py-2">Sun</div>
+                            <div class="text-center text-sm font-medium text-charcoal-light py-2">Mon</div>
+                            <div class="text-center text-sm font-medium text-charcoal-light py-2">Tue</div>
+                            <div class="text-center text-sm font-medium text-charcoal-light py-2">Wed</div>
+                            <div class="text-center text-sm font-medium text-charcoal-light py-2">Thu</div>
+                            <div class="text-center text-sm font-medium text-charcoal-light py-2">Fri</div>
+                            <div class="text-center text-sm font-medium text-charcoal-light py-2">Sat</div>
+                        </div>
+                        <div id="calendar-days" class="grid grid-cols-7 gap-1">
+                            <!-- Days will be inserted here -->
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end">
+                        <button id="step-1-next" class="btn-primary text-white px-8 py-3 font-medium disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            Continue
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Time Slots -->
+                <div id="booking-step-2" class="booking-step p-6 md:p-8">
+                    <div class="flex items-center mb-6">
+                        <button id="step-2-back" class="p-2 hover:bg-beige transition-colors mr-4">
+                            <svg class="w-5 h-5 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                            </svg>
+                        </button>
+                        <div>
+                            <h3 class="font-display text-xl text-charcoal">Select a Time</h3>
+                            <p id="selected-date-display" class="text-charcoal-light text-sm"></p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <p class="text-sm text-charcoal-light mb-4">All times are in Pacific Time (PT)</p>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-medium text-charcoal mb-3">Morning</h4>
+                            <div class="grid grid-cols-3 sm:grid-cols-4 gap-3" id="morning-slots">
+                                <!-- Morning time slots -->
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-medium text-charcoal mb-3">Afternoon</h4>
+                            <div class="grid grid-cols-3 sm:grid-cols-4 gap-3" id="afternoon-slots">
+                                <!-- Afternoon time slots -->
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-medium text-charcoal mb-3">Evening</h4>
+                            <div class="grid grid-cols-3 sm:grid-cols-4 gap-3" id="evening-slots">
+                                <!-- Evening time slots -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end">
+                        <button id="step-2-next" class="btn-primary text-white px-8 py-3 font-medium disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            Continue
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Contact Details -->
+                <div id="booking-step-3" class="booking-step p-6 md:p-8">
+                    <div class="flex items-center mb-6">
+                        <button id="step-3-back" class="p-2 hover:bg-beige transition-colors mr-4">
+                            <svg class="w-5 h-5 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                            </svg>
+                        </button>
+                        <h3 class="font-display text-xl text-charcoal">Your Details</h3>
+                    </div>
+                    
+                    <!-- Booking Summary -->
+                    <div class="bg-cream p-4 mb-6 flex items-center">
+                        <div class="w-12 h-12 bg-charcoal flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p id="booking-summary-date" class="font-medium text-charcoal"></p>
+                            <p id="booking-summary-time" class="text-charcoal-light text-sm"></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <form id="booking-form" class="space-y-4">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-charcoal mb-2">First Name *</label>
+                                <input type="text" id="booking-first-name" required class="input-field w-full px-4 py-3 bg-white focus:outline-none" placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-charcoal mb-2">Last Name *</label>
+                                <input type="text" id="booking-last-name" required class="input-field w-full px-4 py-3 bg-white focus:outline-none" placeholder="Doe">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-charcoal mb-2">Email *</label>
+                            <input type="email" id="booking-email" required class="input-field w-full px-4 py-3 bg-white focus:outline-none" placeholder="john@example.com">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-charcoal mb-2">Phone *</label>
+                            <input type="tel" id="booking-phone" required class="input-field w-full px-4 py-3 bg-white focus:outline-none" placeholder="+1 (555) 123-4567">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-charcoal mb-2">What would you like to discuss?</label>
+                            <select id="booking-topic" class="input-field w-full px-4 py-3 bg-white focus:outline-none">
+                                <option value="buying">Buying a Home</option>
+                                <option value="selling">Selling a Home</option>
+                                <option value="both">Both Buying & Selling</option>
+                                <option value="investment">Investment Properties</option>
+                                <option value="market">Market Consultation</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-charcoal mb-2">Additional Notes (Optional)</label>
+                            <textarea id="booking-notes" rows="3" class="input-field w-full px-4 py-3 bg-white focus:outline-none resize-none" placeholder="Tell me a bit about your real estate goals..."></textarea>
+                        </div>
+                        
+                        <div class="pt-4">
+                            <button type="submit" class="btn-primary w-full text-white py-4 font-medium">
+                                Confirm Booking
+                            </button>
+                            <p class="text-xs text-charcoal-light text-center mt-3">
+                                You'll receive a confirmation email with call details and a calendar invite.
+                            </p>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Step 4: Confirmation -->
+                <div id="booking-step-4" class="booking-step p-6 md:p-8 text-center">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl text-charcoal mb-3">Booking Confirmed!</h3>
+                    <p class="text-charcoal-light mb-6">Your consultation call has been scheduled.</p>
+                    
+                    <div class="bg-cream p-6 mb-6 max-w-md mx-auto">
+                        <div class="flex items-center justify-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&q=80" alt="Alexandra Sterling" class="w-16 h-16 rounded-full object-cover mr-4">
+                            <div class="text-left">
+                                <p class="font-display text-lg text-charcoal">Alexandra Sterling</p>
+                                <p class="text-charcoal-light text-sm">Luxury Real Estate Specialist</p>
+                            </div>
+                        </div>
+                        <div class="border-t border-beige pt-4">
+                            <p id="confirmation-date" class="font-medium text-charcoal"></p>
+                            <p id="confirmation-time" class="text-charcoal-light"></p>
+                            <p class="text-charcoal-light text-sm mt-2">30-minute video call</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <p class="text-charcoal-light text-sm">A confirmation email has been sent to <span id="confirmation-email" class="font-medium text-charcoal"></span></p>
+                        <button id="close-booking" class="btn-outline px-8 py-3 font-medium">
+                            Done
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Property Modal -->
+    <div id="property-modal" class="property-modal fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-charcoal/80 backdrop-blur-sm" id="property-modal-backdrop"></div>
+        
+        <!-- Modal Content -->
+        <div class="modal-content relative bg-white w-full max-w-6xl max-h-[90vh] overflow-hidden shadow-2xl">
+            <!-- Close Button -->
+            <button id="property-modal-close" class="absolute top-4 right-4 z-10 w-10 h-10 bg-white/90 hover:bg-white flex items-center justify-center transition-colors shadow-lg">
+                <svg class="w-6 h-6 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            
+            <!-- Scrollable Content -->
+            <div class="modal-scroll overflow-y-auto max-h-[90vh]">
+                <!-- Image Gallery -->
+                <div class="relative">
+                    <div class="relative h-72 md:h-[450px]">
+                        <img id="property-main-image" src="" alt="" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4" id="property-badge-container"></div>
+                        <div class="absolute bottom-4 right-4 bg-white/95 backdrop-blur px-6 py-3">
+                            <p id="property-price" class="font-display text-2xl md:text-3xl font-semibold text-charcoal"></p>
+                        </div>
+                    </div>
+                    <!-- Thumbnail Gallery -->
+                    <div class="flex gap-2 p-4 bg-cream overflow-x-auto" id="property-thumbnails">
+                        <!-- Thumbnails inserted here -->
+                    </div>
+                </div>
+                
+                <!-- Content -->
+                <div class="p-8 md:p-12">
+                    <!-- Header -->
+                    <div class="mb-8">
+                        <h2 id="property-title" class="font-display text-3xl md:text-4xl text-charcoal mb-2"></h2>
+                        <p id="property-address" class="text-charcoal-light text-lg flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span id="property-address-text"></span>
+                        </p>
+                    </div>
+                    
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+                        <div class="stat-card p-5 text-center">
+                            <p id="property-beds" class="font-display text-3xl text-charcoal mb-1"></p>
+                            <p class="text-sm text-charcoal-light">Bedrooms</p>
+                        </div>
+                        <div class="stat-card p-5 text-center">
+                            <p id="property-baths" class="font-display text-3xl text-charcoal mb-1"></p>
+                            <p class="text-sm text-charcoal-light">Bathrooms</p>
+                        </div>
+                        <div class="stat-card p-5 text-center">
+                            <p id="property-sqft" class="font-display text-3xl text-charcoal mb-1"></p>
+                            <p class="text-sm text-charcoal-light">Sq. Ft.</p>
+                        </div>
+                        <div class="stat-card p-5 text-center">
+                            <p id="property-year" class="font-display text-3xl text-charcoal mb-1"></p>
+                            <p class="text-sm text-charcoal-light">Year Built</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Description -->
+                    <div class="mb-10">
+                        <h3 class="font-display text-2xl text-charcoal mb-4">About This Property</h3>
+                        <p id="property-description" class="text-charcoal-light leading-relaxed"></p>
+                    </div>
+                    
+                    <!-- Features -->
+                    <div class="mb-10">
+                        <h3 class="font-display text-2xl text-charcoal mb-6">Property Features</h3>
+                        <div id="property-features" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <!-- Features inserted here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Details -->
+                    <div class="grid md:grid-cols-2 gap-8 mb-10">
+                        <div>
+                            <h3 class="font-display text-xl text-charcoal mb-4">Property Details</h3>
+                            <div id="property-details" class="space-y-3">
+                                <!-- Details inserted here -->
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl text-charcoal mb-4">Location Highlights</h3>
+                            <div id="property-location" class="space-y-3">
+                                <!-- Location highlights inserted here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- CTA -->
+                    <div class="bg-charcoal p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div class="text-center md:text-left">
+                            <h3 class="font-display text-2xl text-white mb-2">Interested in This Property?</h3>
+                            <p class="text-white/70">Schedule a private showing or request more information.</p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#contact" id="property-schedule-btn" class="bg-white text-charcoal px-8 py-4 font-medium hover:bg-cream transition-all duration-300 text-center">
+                                Schedule Showing
+                            </a>
+                            <a href="tel:3105550123" class="border-2 border-white text-white px-8 py-4 font-medium hover:bg-white hover:text-charcoal transition-all duration-300 text-center">
+                                Call Agent
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacy-modal" class="legal-modal fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-charcoal/80 backdrop-blur-sm" onclick="closePrivacyModal()"></div>
+        <div class="modal-content relative bg-white w-full max-w-4xl max-h-[90vh] overflow-hidden shadow-2xl">
+            <div class="bg-charcoal p-6 md:p-8 flex justify-between items-center sticky top-0 z-10">
+                <div>
+                    <p class="text-sand text-sm tracking-[0.3em] uppercase mb-1">Legal</p>
+                    <h2 class="font-display text-2xl md:text-3xl text-white">Privacy Policy</h2>
+                </div>
+                <button onclick="closePrivacyModal()" class="w-10 h-10 bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-scroll overflow-y-auto p-6 md:p-8" style="max-height: calc(90vh - 100px);">
+                <div class="legal-content">
+                    <p class="text-charcoal-light text-sm mb-6">Last Updated: January 2026</p>
+                    
+                    <h3>1. Introduction</h3>
+                    <p>Welcome to Alexandra Sterling Luxury Real Estate ("we," "our," or "us"). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.</p>
+                    
+                    <h3>2. Information We Collect</h3>
+                    <p>We collect information that you voluntarily provide to us when you:</p>
+                    <ul>
+                        <li>Fill out contact forms or request information</li>
+                        <li>Schedule consultations or property viewings</li>
+                        <li>Subscribe to our newsletter</li>
+                        <li>Create an account on our website</li>
+                        <li>Communicate with us via email, phone, or social media</li>
+                    </ul>
+                    <p>This information may include your name, email address, phone number, mailing address, property preferences, and any other information you choose to provide.</p>
+                    
+                    <h3>3. Automatic Information Collection</h3>
+                    <p>When you visit our website, we automatically collect certain information about your device, including:</p>
+                    <ul>
+                        <li>IP address and browser type</li>
+                        <li>Operating system and device information</li>
+                        <li>Pages visited and time spent on our site</li>
+                        <li>Referring website or source</li>
+                        <li>Geographic location (city/region level)</li>
+                    </ul>
+                    
+                    <h3>4. How We Use Your Information</h3>
+                    <p>We use the information we collect to:</p>
+                    <ul>
+                        <li>Provide, operate, and maintain our services</li>
+                        <li>Respond to your inquiries and communicate with you</li>
+                        <li>Send you property listings matching your preferences</li>
+                        <li>Send marketing communications (with your consent)</li>
+                        <li>Improve our website and services</li>
+                        <li>Comply with legal obligations</li>
+                    </ul>
+                    
+                    <h3>5. Information Sharing</h3>
+                    <p>We may share your information with:</p>
+                    <ul>
+                        <li>Service providers who assist in our operations</li>
+                        <li>Real estate partners (with your consent) for property transactions</li>
+                        <li>Legal authorities when required by law</li>
+                        <li>Business partners for joint marketing (with your consent)</li>
+                    </ul>
+                    <p>We do not sell your personal information to third parties.</p>
+                    
+                    <h3>6. Cookies and Tracking</h3>
+                    <p>We use cookies and similar tracking technologies to enhance your experience on our website. You can control cookie preferences through your browser settings. Disabling cookies may affect certain website functionality.</p>
+                    
+                    <h3>7. Data Security</h3>
+                    <p>We implement appropriate technical and organizational security measures to protect your personal information. However, no method of transmission over the Internet is 100% secure, and we cannot guarantee absolute security.</p>
+                    
+                    <h3>8. Your Rights</h3>
+                    <p>Depending on your location, you may have the right to:</p>
+                    <ul>
+                        <li>Access the personal information we hold about you</li>
+                        <li>Request correction of inaccurate information</li>
+                        <li>Request deletion of your personal information</li>
+                        <li>Opt-out of marketing communications</li>
+                        <li>Data portability</li>
+                    </ul>
+                    
+                    <h3>9. California Privacy Rights</h3>
+                    <p>California residents have additional rights under the California Consumer Privacy Act (CCPA), including the right to know what personal information is collected and how it is used, and the right to request deletion of personal information.</p>
+                    
+                    <h3>10. Contact Us</h3>
+                    <p>If you have questions about this Privacy Policy or wish to exercise your rights, please contact us:</p>
+                    <ul>
+                        <li>Email: privacy@sterlingluxury.com</li>
+                        <li>Phone: +92 319 252 6199</li>
+                        <li>Address: 9876 Wilshire Blvd, Beverly Hills, CA 90210</li>
+                    </ul>
+                    
+                    <div class="mt-8 pt-6 border-t border-beige">
+                        <p class="text-sm text-charcoal-light">© 2026 Asad Designs. All rights reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms of Service Modal -->
+    <div id="terms-modal" class="legal-modal fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-charcoal/80 backdrop-blur-sm" onclick="closeTermsModal()"></div>
+        <div class="modal-content relative bg-white w-full max-w-4xl max-h-[90vh] overflow-hidden shadow-2xl">
+            <div class="bg-charcoal p-6 md:p-8 flex justify-between items-center sticky top-0 z-10">
+                <div>
+                    <p class="text-sand text-sm tracking-[0.3em] uppercase mb-1">Legal</p>
+                    <h2 class="font-display text-2xl md:text-3xl text-white">Terms of Service</h2>
+                </div>
+                <button onclick="closeTermsModal()" class="w-10 h-10 bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-scroll overflow-y-auto p-6 md:p-8" style="max-height: calc(90vh - 100px);">
+                <div class="legal-content">
+                    <p class="text-charcoal-light text-sm mb-6">Last Updated: January 2026</p>
+                    
+                    <h3>1. Agreement to Terms</h3>
+                    <p>By accessing or using the Alexandra Sterling Luxury Real Estate website and services, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our services.</p>
+                    
+                    <h3>2. Description of Services</h3>
+                    <p>Alexandra Sterling Luxury Real Estate provides real estate brokerage services, including:</p>
+                    <ul>
+                        <li>Property listings and search functionality</li>
+                        <li>Buyer and seller representation</li>
+                        <li>Market analysis and consultation</li>
+                        <li>Property valuation services</li>
+                        <li>Neighborhood guides and information</li>
+                    </ul>
+                    
+                    <h3>3. User Responsibilities</h3>
+                    <p>When using our services, you agree to:</p>
+                    <ul>
+                        <li>Provide accurate and truthful information</li>
+                        <li>Maintain the confidentiality of any account credentials</li>
+                        <li>Use the website and services only for lawful purposes</li>
+                        <li>Not attempt to gain unauthorized access to our systems</li>
+                        <li>Not reproduce, distribute, or exploit our content without permission</li>
+                    </ul>
+                    
+                    <h3>4. Property Listings</h3>
+                    <p>Property information on our website is provided for general informational purposes. While we strive for accuracy, we do not guarantee that all information is complete, accurate, or current. Property availability, pricing, and features are subject to change without notice. All listings are subject to prior sale.</p>
+                    
+                    <h3>5. No Real Estate Advice</h3>
+                    <p>Information on this website does not constitute professional real estate, legal, financial, or tax advice. We recommend consulting with appropriate professionals before making real estate decisions. Any reliance on information provided is at your own risk.</p>
+                    
+                    <h3>6. Intellectual Property</h3>
+                    <p>All content on this website, including text, graphics, logos, images, and software, is the property of Alexandra Sterling Luxury Real Estate or its content suppliers and is protected by copyright and trademark laws. You may not use, reproduce, or distribute our content without written permission.</p>
+                    
+                    <h3>7. Third-Party Links</h3>
+                    <p>Our website may contain links to third-party websites. We are not responsible for the content, privacy practices, or terms of use of these external sites. Accessing third-party links is at your own risk.</p>
+                    
+                    <h3>8. Limitation of Liability</h3>
+                    <p>To the fullest extent permitted by law, Alexandra Sterling Luxury Real Estate shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of our website or services. Our total liability shall not exceed the amount paid by you, if any, for accessing our services.</p>
+                    
+                    <h3>9. Indemnification</h3>
+                    <p>You agree to indemnify and hold harmless Alexandra Sterling Luxury Real Estate, its agents, and affiliates from any claims, damages, losses, or expenses arising from your use of our services or violation of these terms.</p>
+                    
+                    <h3>10. Fair Housing</h3>
+                    <p>We are committed to the Fair Housing Act and do not discriminate based on race, color, religion, sex, national origin, familial status, or disability. We are an Equal Housing Opportunity provider.</p>
+                    
+                    <h3>11. Governing Law</h3>
+                    <p>These Terms of Service shall be governed by and construed in accordance with the laws of the State of California, without regard to its conflict of law provisions. Any disputes shall be resolved in the courts of Los Angeles County, California.</p>
+                    
+                    <h3>12. Changes to Terms</h3>
+                    <p>We reserve the right to modify these Terms of Service at any time. Changes will be effective immediately upon posting on our website. Your continued use of our services after changes constitutes acceptance of the modified terms.</p>
+                    
+                    <h3>13. Termination</h3>
+                    <p>We reserve the right to terminate or suspend access to our services at any time, without notice, for conduct that we believe violates these terms or is harmful to other users or our business interests.</p>
+                    
+                    <h3>14. Contact Information</h3>
+                    <p>For questions about these Terms of Service, please contact us:</p>
+                    <ul>
+                        <li>Email: legal@sterlingluxury.com</li>
+                        <li>Phone: +92 319 252 6199</li>
+                        <li>Address: 9876 Wilshire Blvd, Beverly Hills, CA 90210</li>
+                    </ul>
+                    
+                    <div class="mt-8 pt-6 border-t border-beige">
+                        <p class="text-sm text-charcoal-light">© 2026 Asad Designs. All rights reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <h3 class="font-display text-2xl text-white mb-4">Alexandra Sterling</h3>
+                    <p class="text-white/60 mb-6">Luxury real estate specialist dedicated to helping you find your perfect home in Los Angeles' most prestigious neighborhoods.</p>
+                    <p class="text-white/60 text-sm">DRE# 01234567</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-medium mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#listings" class="text-white/60 hover:text-white transition-colors">Featured Listings</a></li>
+                        <li><a href="#search" class="text-white/60 hover:text-white transition-colors">Property Search</a></li>
+                        <li><a href="#about" class="text-white/60 hover:text-white transition-colors">About Me</a></li>
+                        <li><a href="#neighborhoods" class="text-white/60 hover:text-white transition-colors">Neighborhood Guides</a></li>
+                        <li><a href="#contact" class="text-white/60 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-medium mb-4">Neighborhoods</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-white/60 hover:text-white transition-colors">Beverly Hills</a></li>
+                        <li><a href="#" class="text-white/60 hover:text-white transition-colors">Bel Air</a></li>
+                        <li><a href="#" class="text-white/60 hover:text-white transition-colors">Pacific Palisades</a></li>
+                        <li><a href="#" class="text-white/60 hover:text-white transition-colors">Malibu</a></li>
+                        <li><a href="#" class="text-white/60 hover:text-white transition-colors">Hollywood Hills</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-medium mb-4">Newsletter</h4>
+                    <p class="text-white/60 text-sm mb-4">Get exclusive listings and market insights delivered to your inbox.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="flex-1 px-4 py-3 bg-white/10 text-white placeholder-white/40 border border-white/20 focus:outline-none focus:border-white/40">
+                        <button type="submit" class="bg-sand text-charcoal px-4 py-3 font-medium hover:bg-beige transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Social Links -->
+            <div class="border-t border-white/10 pt-8 pb-6">
+                <div class="flex justify-center space-x-6 mb-6">
+                    <!-- Behance -->
+                    <a href="https://www.behance.net/abdulasaddesigns" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/10 flex items-center justify-center hover:bg-sand transition-colors group" title="Portfolio">
+                        <svg class="w-5 h-5 text-white group-hover:text-charcoal transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14h-8.027c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988h-6.466v-14.967h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zm-3.466-8.988h3.584c2.508 0 2.906-3-.312-3h-3.272v3zm3.391 3h-3.391v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/>
+                        </svg>
+                    </a>
+                    <!-- LinkedIn -->
+                    <a href="https://www.linkedin.com/in/abdul-asad-aabb3220a/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/10 flex items-center justify-center hover:bg-sand transition-colors group" title="LinkedIn">
+                        <svg class="w-5 h-5 text-white group-hover:text-charcoal transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                    </a>
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/asad_bearddaddy?igsh=azZ0MG9maHAzaGk0&utm_source=qr" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/10 flex items-center justify-center hover:bg-sand transition-colors group" title="Instagram">
+                        <svg class="w-5 h-5 text-white group-hover:text-charcoal transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                    <!-- Pinterest -->
+                    <a href="https://www.pinterest.com/Asad_designs" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/10 flex items-center justify-center hover:bg-sand transition-colors group" title="Pinterest">
+                        <svg class="w-5 h-5 text-white group-hover:text-charcoal transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                    <!-- Phone -->
+                    <a href="tel:+923192526199" class="w-10 h-10 bg-white/10 flex items-center justify-center hover:bg-sand transition-colors group" title="Call Us">
+                        <svg class="w-5 h-5 text-white group-hover:text-charcoal transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-white/40 text-sm mb-4 md:mb-0">© 2026 Asad Designs. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" onclick="openPrivacyModal(); return false;" class="text-white/40 hover:text-white text-sm transition-colors">Privacy Policy</a>
+                    <a href="#" onclick="openTermsModal(); return false;" class="text-white/40 hover:text-white text-sm transition-colors">Terms of Service</a>
+                    <a href="#" class="text-white/40 hover:text-white text-sm transition-colors">Fair Housing</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        const logo = document.getElementById('logo');
+        const navTexts = document.querySelectorAll('.nav-text');
+        const navSocials = document.querySelectorAll('.nav-social');
+        const navCta = document.getElementById('nav-cta');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.remove('bg-transparent');
+                navbar.classList.add('bg-white', 'shadow-lg');
+                logo.classList.remove('text-white');
+                logo.classList.add('text-charcoal');
+                navTexts.forEach(text => {
+                    text.classList.remove('text-white', 'hover:text-white/80');
+                    text.classList.add('text-charcoal', 'hover:text-charcoal-light');
+                });
+                navSocials.forEach(social => {
+                    social.classList.remove('text-white');
+                    social.classList.add('text-charcoal');
+                });
+                navCta.classList.remove('bg-white', 'text-charcoal', 'hover:bg-cream');
+                navCta.classList.add('bg-charcoal', 'text-white', 'hover:bg-charcoal-light');
+                mobileMenuBtn.classList.remove('text-white');
+                mobileMenuBtn.classList.add('text-charcoal');
+            } else {
+                navbar.classList.add('bg-transparent');
+                navbar.classList.remove('bg-white', 'shadow-lg');
+                logo.classList.add('text-white');
+                logo.classList.remove('text-charcoal');
+                navTexts.forEach(text => {
+                    text.classList.add('text-white', 'hover:text-white/80');
+                    text.classList.remove('text-charcoal', 'hover:text-charcoal-light');
+                });
+                navSocials.forEach(social => {
+                    social.classList.add('text-white');
+                    social.classList.remove('text-charcoal');
+                });
+                navCta.classList.add('bg-white', 'text-charcoal', 'hover:bg-cream');
+                navCta.classList.remove('bg-charcoal', 'text-white', 'hover:bg-charcoal-light');
+                mobileMenuBtn.classList.add('text-white');
+                mobileMenuBtn.classList.remove('text-charcoal');
+            }
+        });
+        
+        // Mobile menu toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Fade in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        fadeElements.forEach(element => {
+            observer.observe(element);
+        });
+        
+        // Form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success message
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.textContent;
+            btn.textContent = 'Message Sent!';
+            btn.classList.add('bg-green-600');
+            
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.classList.remove('bg-green-600');
+                this.reset();
+            }, 3000);
+        });
+        
+        // Property search form
+        document.getElementById('search-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Search functionality would filter properties based on your criteria.');
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Neighborhood Data
+        const neighborhoodData = {
+            'Beverly Hills': {
+                image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80',
+                description: 'Beverly Hills is the epitome of luxury living in Los Angeles. Known worldwide for its iconic palm-tree lined streets, designer boutiques on Rodeo Drive, and stunning mansions, this neighborhood offers an unparalleled lifestyle. Residents enjoy world-class dining, exclusive country clubs, and a strong sense of community despite the celebrity allure. The area boasts excellent schools, beautiful parks, and easy access to entertainment and cultural venues.',
+                avgPrice: '$8.5M',
+                schools: '9/10',
+                walkScore: '86',
+                properties: '124',
+                highlights: [
+                    { icon: 'shopping', text: 'Rodeo Drive Shopping' },
+                    { icon: 'dining', text: 'Michelin-Star Restaurants' },
+                    { icon: 'security', text: '24/7 Private Security' },
+                    { icon: 'parks', text: 'Beverly Gardens Park' },
+                    { icon: 'schools', text: 'Top-Rated Schools' },
+                    { icon: 'celebrity', text: 'Celebrity Neighbors' }
+                ],
+                featuredProperties: [
+                    { image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80', title: 'Modern Villa', price: '$12,500,000', beds: 6, baths: 8, sqft: '9,200' },
+                    { image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80', title: 'Classic Estate', price: '$8,750,000', beds: 5, baths: 6, sqft: '7,800' }
+                ]
+            },
+            'Bel Air': {
+                image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&q=80',
+                description: 'Bel Air represents the pinnacle of privacy and exclusivity in Los Angeles real estate. Nestled in the Santa Monica Mountains, this gated community features sprawling estates hidden behind manicured hedges and winding private driveways. The neighborhood offers breathtaking views, serene natural surroundings, and an escape from the city while remaining minutes from Beverly Hills and Westwood. Famous residents have included presidents, royalty, and Hollywood legends.',
+                avgPrice: '$15.2M',
+                schools: '9/10',
+                walkScore: '42',
+                properties: '67',
+                highlights: [
+                    { icon: 'privacy', text: 'Gated Communities' },
+                    { icon: 'views', text: 'Panoramic City Views' },
+                    { icon: 'nature', text: 'Mountain Trails' },
+                    { icon: 'celebrity', text: 'Ultra-Private Estates' },
+                    { icon: 'country-club', text: 'Bel-Air Country Club' },
+                    { icon: 'architecture', text: 'Iconic Architecture' }
+                ],
+                featuredProperties: [
+                    { image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&q=80', title: 'Hillside Mansion', price: '$24,900,000', beds: 8, baths: 12, sqft: '15,000' },
+                    { image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=80', title: 'Contemporary Estate', price: '$18,500,000', beds: 7, baths: 9, sqft: '12,500' }
+                ]
+            },
+            'Pacific Palisades': {
+                image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=80',
+                description: 'Pacific Palisades offers the perfect blend of coastal living and suburban tranquility. Perched on bluffs overlooking the Pacific Ocean, this family-friendly community features tree-lined streets, excellent schools, and a charming village center. Residents enjoy easy access to stunning beaches, hiking trails in Will Rogers State Park, and a strong sense of community. The Palisades attracts families seeking a peaceful retreat while staying connected to greater Los Angeles.',
+                avgPrice: '$5.8M',
+                schools: '10/10',
+                walkScore: '64',
+                properties: '89',
+                highlights: [
+                    { icon: 'beach', text: 'Beach Access' },
+                    { icon: 'schools', text: 'Top Public Schools' },
+                    { icon: 'hiking', text: 'Hiking Trails' },
+                    { icon: 'village', text: 'Charming Village Center' },
+                    { icon: 'family', text: 'Family-Friendly' },
+                    { icon: 'nature', text: 'State Parks Nearby' }
+                ],
+                featuredProperties: [
+                    { image: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600&q=80', title: 'Ocean View Home', price: '$7,250,000', beds: 5, baths: 5, sqft: '5,800' },
+                    { image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80', title: 'Blufftop Estate', price: '$9,100,000', beds: 6, baths: 7, sqft: '7,200' }
+                ]
+            },
+            'Malibu': {
+                image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=80',
+                description: 'Malibu is synonymous with beachfront luxury and the quintessential California lifestyle. Stretching 27 miles along the Pacific Coast, this legendary community offers everything from secluded beach cottages to dramatic cliffside estates. World-famous for its surf breaks, celebrity residents, and stunning natural beauty, Malibu provides an escape from urban life while offering upscale dining, boutique shopping, and easy access to Los Angeles via Pacific Coast Highway.',
+                avgPrice: '$7.9M',
+                schools: '8/10',
+                walkScore: '28',
+                properties: '156',
+                highlights: [
+                    { icon: 'beach', text: 'Private Beach Access' },
+                    { icon: 'surfing', text: 'World-Class Surfing' },
+                    { icon: 'dining', text: 'Nobu & Celebrity Spots' },
+                    { icon: 'privacy', text: 'Secluded Living' },
+                    { icon: 'nature', text: 'Santa Monica Mountains' },
+                    { icon: 'vineyard', text: 'Local Vineyards' }
+                ],
+                featuredProperties: [
+                    { image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80', title: 'Beachfront Paradise', price: '$15,800,000', beds: 5, baths: 6, sqft: '4,500' },
+                    { image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80', title: 'Clifftop Retreat', price: '$11,200,000', beds: 4, baths: 5, sqft: '5,200' }
+                ]
+            },
+            'Hollywood Hills': {
+                image: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1200&q=80',
+                description: 'Hollywood Hills combines iconic city views with architectural innovation. Home to the famous Hollywood Sign and Griffith Observatory, this hillside neighborhood features a mix of mid-century modern gems, contemporary showpieces, and Spanish-style villas. Residents enjoy dramatic views of the Los Angeles basin, proximity to entertainment industry hubs, and a vibrant nightlife scene. The winding streets and unique terrain make each property feel like a private retreat.',
+                avgPrice: '$3.2M',
+                schools: '7/10',
+                walkScore: '52',
+                properties: '203',
+                highlights: [
+                    { icon: 'views', text: 'Iconic City Views' },
+                    { icon: 'architecture', text: 'Architectural Landmarks' },
+                    { icon: 'entertainment', text: 'Entertainment Hub' },
+                    { icon: 'nightlife', text: 'Vibrant Nightlife' },
+                    { icon: 'hiking', text: 'Runyon Canyon' },
+                    { icon: 'celebrity', text: 'Historic Celebrity Homes' }
+                ],
+                featuredProperties: [
+                    { image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80', title: 'Modern Masterpiece', price: '$5,450,000', beds: 4, baths: 5, sqft: '4,200' },
+                    { image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&q=80', title: 'View Estate', price: '$4,200,000', beds: 5, baths: 4, sqft: '3,800' }
+                ]
+            },
+            'Brentwood': {
+                image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1200&q=80',
+                description: 'Brentwood represents the perfect balance of luxury and livability. This upscale neighborhood is beloved by families and professionals for its excellent schools, beautiful tree-lined streets, and village atmosphere. The Brentwood Country Mart offers boutique shopping and farm-to-table dining, while nearby hiking trails and the Getty Center provide recreation and culture. With its mix of traditional estates and modern homes, Brentwood appeals to those seeking refined California living.',
+                avgPrice: '$4.5M',
+                schools: '10/10',
+                walkScore: '71',
+                properties: '112',
+                highlights: [
+                    { icon: 'schools', text: 'Top-Rated Schools' },
+                    { icon: 'village', text: 'Brentwood Country Mart' },
+                    { icon: 'family', text: 'Family-Friendly' },
+                    { icon: 'culture', text: 'Near Getty Center' },
+                    { icon: 'hiking', text: 'Hiking Trails' },
+                    { icon: 'dining', text: 'Farm-to-Table Dining' }
+                ],
+                featuredProperties: [
+                    { image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80', title: 'Traditional Estate', price: '$6,750,000', beds: 5, baths: 6, sqft: '6,500' },
+                    { image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80', title: 'Modern Family Home', price: '$4,950,000', beds: 4, baths: 5, sqft: '4,800' }
+                ]
+            }
+        };
+        
+        // Icon SVGs for highlights
+        const highlightIcons = {
+            'shopping': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>',
+            'dining': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>',
+            'security': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>',
+            'parks': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>',
+            'schools': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>',
+            'celebrity': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>',
+            'privacy': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>',
+            'views': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>',
+            'nature': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>',
+            'country-club': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg>',
+            'architecture': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>',
+            'beach': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707"/></svg>',
+            'hiking': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>',
+            'village': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>',
+            'family': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>',
+            'surfing': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>',
+            'vineyard': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>',
+            'entertainment': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2m-9 0h10m-10 0a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V6a2 2 0 00-2-2M9 12h6m-6 4h6"/></svg>',
+            'nightlife': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>',
+            'culture': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/></svg>'
+        };
+        
+        // Modal Elements
+        const modal = document.getElementById('neighborhood-modal');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const modalClose = document.getElementById('modal-close');
+        const modalCtaBtn = document.getElementById('modal-cta-btn');
+        
+        // Open Modal Function
+        function openNeighborhoodModal(neighborhoodName) {
+            const data = neighborhoodData[neighborhoodName];
+            if (!data) return;
+            
+            // Populate modal content
+            document.getElementById('modal-hero-image').src = data.image;
+            document.getElementById('modal-hero-image').alt = neighborhoodName;
+            document.getElementById('modal-title').textContent = neighborhoodName;
+            document.getElementById('modal-description').textContent = data.description;
+            document.getElementById('modal-avg-price').textContent = data.avgPrice;
+            document.getElementById('modal-schools').textContent = data.schools;
+            document.getElementById('modal-walk-score').textContent = data.walkScore;
+            document.getElementById('modal-properties').textContent = data.properties;
+            document.getElementById('modal-cta-name').textContent = neighborhoodName;
+            
+            // Populate highlights
+            const highlightsContainer = document.getElementById('modal-highlights');
+            highlightsContainer.innerHTML = data.highlights.map(h => `
+                <div class="flex items-center p-4 bg-cream">
+                    <div class="w-10 h-10 bg-sand flex items-center justify-center mr-4 text-charcoal">
+                        ${highlightIcons[h.icon] || highlightIcons['parks']}
+                    </div>
+                    <span class="text-charcoal font-medium">${h.text}</span>
+                </div>
+            `).join('');
+            
+            // Populate featured properties
+            const propertiesContainer = document.getElementById('modal-properties-grid');
+            propertiesContainer.innerHTML = data.featuredProperties.map(p => `
+                <div class="bg-cream overflow-hidden group cursor-pointer">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute bottom-3 right-3 bg-white/90 px-3 py-1">
+                            <p class="font-display text-lg font-semibold text-charcoal">${p.price}</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-display text-lg text-charcoal mb-2">${p.title}</h4>
+                        <div class="flex justify-between text-sm text-charcoal-light">
+                            <span>${p.beds} Beds</span>
+                            <span>${p.baths} Baths</span>
+                            <span>${p.sqft} sqft</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Show modal
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Close Modal Function
+        function closeNeighborhoodModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        // Add click listeners to neighborhood cards
+        document.querySelectorAll('#neighborhoods .group').forEach(card => {
+            card.addEventListener('click', function() {
+                const neighborhoodName = this.querySelector('h3').textContent;
+                openNeighborhoodModal(neighborhoodName);
+            });
+        });
+        
+        // Close modal events
+        modalClose.addEventListener('click', closeNeighborhoodModal);
+        modalBackdrop.addEventListener('click', closeNeighborhoodModal);
+        modalCtaBtn.addEventListener('click', closeNeighborhoodModal);
+        
+        // Close on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeNeighborhoodModal();
+            }
+            if (e.key === 'Escape' && propertyModal.classList.contains('active')) {
+                closePropertyModal();
+            }
+        });
+        
+        // Property Data
+        const propertyData = {
+            'Modern Estate in Beverly Hills': {
+                images: [
+                    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80',
+                    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80',
+                    'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80',
+                    'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80'
+                ],
+                price: '$4,250,000',
+                address: '1247 Summit Drive, Beverly Hills, CA 90210',
+                beds: 5,
+                baths: 6,
+                sqft: '8,500',
+                year: '2019',
+                badge: 'Featured',
+                badgeColor: 'bg-charcoal text-white',
+                description: 'This stunning modern estate represents the pinnacle of luxury living in Beverly Hills. Designed by a renowned architect, the home features floor-to-ceiling windows that flood the interior with natural light while offering breathtaking city views. The open-concept living spaces seamlessly blend indoor and outdoor living, perfect for both intimate gatherings and grand entertaining. Every detail has been carefully curated, from the imported Italian marble to the state-of-the-art smart home technology.',
+                features: [
+                    { icon: 'pool', text: 'Infinity Pool & Spa' },
+                    { icon: 'theater', text: 'Private Home Theater' },
+                    { icon: 'wine', text: 'Wine Cellar (500 bottles)' },
+                    { icon: 'gym', text: 'Professional Gym' },
+                    { icon: 'garage', text: '4-Car Garage' },
+                    { icon: 'smart', text: 'Smart Home System' },
+                    { icon: 'outdoor', text: 'Outdoor Kitchen' },
+                    { icon: 'view', text: 'City & Ocean Views' },
+                    { icon: 'security', text: 'Advanced Security' }
+                ],
+                details: [
+                    { label: 'Property Type', value: 'Single Family' },
+                    { label: 'Lot Size', value: '0.75 Acres' },
+                    { label: 'Parking', value: '4-Car Garage' },
+                    { label: 'HOA', value: 'None' },
+                    { label: 'Stories', value: '2' },
+                    { label: 'Style', value: 'Contemporary' }
+                ],
+                location: [
+                    { text: '5 min to Rodeo Drive' },
+                    { text: '10 min to Century City' },
+                    { text: 'Top-rated BHUSD schools' },
+                    { text: 'Near Beverly Gardens Park' },
+                    { text: 'Private gated community' }
+                ]
+            },
+            'Contemporary Pacific Palisades': {
+                images: [
+                    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80',
+                    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80',
+                    'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80',
+                    'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=80'
+                ],
+                price: '$3,875,000',
+                address: '892 Ocean View Lane, Pacific Palisades, CA 90272',
+                beds: 4,
+                baths: 5,
+                sqft: '6,200',
+                year: '2021',
+                badge: 'New Listing',
+                badgeColor: 'bg-sand text-charcoal',
+                description: 'Experience coastal luxury at its finest in this newly constructed contemporary masterpiece. Perched on a bluff with sweeping ocean views, this home offers an exceptional blend of sophistication and comfort. The chef\'s kitchen features top-of-the-line Miele appliances and a massive center island perfect for casual dining. The primary suite is a true retreat with a private terrace, spa-like bathroom, and custom walk-in closets.',
+                features: [
+                    { icon: 'view', text: 'Panoramic Ocean Views' },
+                    { icon: 'pool', text: 'Heated Pool & Jacuzzi' },
+                    { icon: 'outdoor', text: 'Multiple Terraces' },
+                    { icon: 'smart', text: 'Whole-Home Automation' },
+                    { icon: 'garage', text: '3-Car Garage' },
+                    { icon: 'gym', text: 'Yoga/Fitness Studio' },
+                    { icon: 'fireplace', text: 'Multiple Fireplaces' },
+                    { icon: 'solar', text: 'Solar Panels' },
+                    { icon: 'garden', text: 'Landscaped Gardens' }
+                ],
+                details: [
+                    { label: 'Property Type', value: 'Single Family' },
+                    { label: 'Lot Size', value: '0.5 Acres' },
+                    { label: 'Parking', value: '3-Car Garage' },
+                    { label: 'HOA', value: '$150/month' },
+                    { label: 'Stories', value: '3' },
+                    { label: 'Style', value: 'Modern' }
+                ],
+                location: [
+                    { text: '10 min to beach' },
+                    { text: 'Near Will Rogers State Park' },
+                    { text: 'Top-rated public schools' },
+                    { text: 'Walk to Palisades Village' },
+                    { text: 'Easy PCH access' }
+                ]
+            },
+            'Bel Air Architectural Masterpiece': {
+                images: [
+                    'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200&q=80',
+                    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80',
+                    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80',
+                    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80'
+                ],
+                price: '$7,950,000',
+                address: '10550 Bellagio Road, Bel Air, CA 90077',
+                beds: 7,
+                baths: 9,
+                sqft: '12,000',
+                year: '2018',
+                badge: '',
+                badgeColor: '',
+                description: 'An extraordinary architectural achievement behind the gates of prestigious Bel Air. This estate represents the ultimate in privacy and luxury, set on over an acre of meticulously landscaped grounds. The dramatic double-height entry leads to expansive living spaces with walls of glass that open to the resort-style grounds. Features include a professional chef\'s kitchen, formal dining for 20, and a stunning primary suite with dual bathrooms and closets.',
+                features: [
+                    { icon: 'pool', text: 'Resort-Style Pool' },
+                    { icon: 'theater', text: '20-Seat Theater' },
+                    { icon: 'wine', text: 'Temperature-Controlled Wine Room' },
+                    { icon: 'gym', text: 'Full Gym & Sauna' },
+                    { icon: 'garage', text: '6-Car Showroom Garage' },
+                    { icon: 'guest', text: 'Guest House' },
+                    { icon: 'outdoor', text: 'Outdoor Pavilion' },
+                    { icon: 'elevator', text: 'Private Elevator' },
+                    { icon: 'security', text: 'Guard-Gated Community' }
+                ],
+                details: [
+                    { label: 'Property Type', value: 'Estate' },
+                    { label: 'Lot Size', value: '1.2 Acres' },
+                    { label: 'Parking', value: '6-Car Garage' },
+                    { label: 'HOA', value: '$500/month' },
+                    { label: 'Stories', value: '3' },
+                    { label: 'Style', value: 'Contemporary' }
+                ],
+                location: [
+                    { text: 'Bel Air East Gate' },
+                    { text: '15 min to Beverly Hills' },
+                    { text: 'Near UCLA & Getty Center' },
+                    { text: 'Complete privacy' },
+                    { text: 'Hiking trails nearby' }
+                ]
+            }
+        };
+        
+        // Feature Icons for Properties
+        const propertyFeatureIcons = {
+            'pool': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>',
+            'theater': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/></svg>',
+            'wine': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>',
+            'gym': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>',
+            'garage': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>',
+            'smart': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>',
+            'outdoor': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>',
+            'view': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>',
+            'security': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>',
+            'fireplace': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>',
+            'solar': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>',
+            'garden': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>',
+            'guest': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>',
+            'elevator': '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7l4-4m0 0l4 4m-4-4v18"/></svg>'
+        };
+        
+        // Property Modal Elements
+        const propertyModal = document.getElementById('property-modal');
+        const propertyModalBackdrop = document.getElementById('property-modal-backdrop');
+        const propertyModalClose = document.getElementById('property-modal-close');
+        const propertyScheduleBtn = document.getElementById('property-schedule-btn');
+        
+        let currentImageIndex = 0;
+        let currentPropertyImages = [];
+        
+        // Open Property Modal Function
+        function openPropertyModal(propertyName) {
+            const data = propertyData[propertyName];
+            if (!data) return;
+            
+            currentPropertyImages = data.images;
+            currentImageIndex = 0;
+            
+            // Populate modal content
+            document.getElementById('property-main-image').src = data.images[0];
+            document.getElementById('property-main-image').alt = propertyName;
+            document.getElementById('property-price').textContent = data.price;
+            document.getElementById('property-title').textContent = propertyName;
+            document.getElementById('property-address-text').textContent = data.address;
+            document.getElementById('property-beds').textContent = data.beds;
+            document.getElementById('property-baths').textContent = data.baths;
+            document.getElementById('property-sqft').textContent = data.sqft;
+            document.getElementById('property-year').textContent = data.year;
+            document.getElementById('property-description').textContent = data.description;
+            
+            // Badge
+            const badgeContainer = document.getElementById('property-badge-container');
+            if (data.badge) {
+                badgeContainer.innerHTML = `<span class="${data.badgeColor} px-4 py-2 text-sm font-medium">${data.badge}</span>`;
+            } else {
+                badgeContainer.innerHTML = '';
+            }
+            
+            // Thumbnails
+            const thumbnailsContainer = document.getElementById('property-thumbnails');
+            thumbnailsContainer.innerHTML = data.images.map((img, index) => `
+                <img src="${img}" alt="View ${index + 1}" 
+                     class="gallery-thumbnail w-20 h-16 md:w-24 md:h-20 object-cover cursor-pointer flex-shrink-0 ${index === 0 ? 'active ring-2 ring-charcoal' : ''}"
+                     onclick="changePropertyImage(${index})">
+            `).join('');
+            
+            // Features
+            const featuresContainer = document.getElementById('property-features');
+            featuresContainer.innerHTML = data.features.map(f => `
+                <div class="flex items-center p-4 bg-cream">
+                    <div class="feature-icon mr-4 text-charcoal">
+                        ${propertyFeatureIcons[f.icon] || propertyFeatureIcons['view']}
+                    </div>
+                    <span class="text-charcoal font-medium">${f.text}</span>
+                </div>
+            `).join('');
+            
+            // Details
+            const detailsContainer = document.getElementById('property-details');
+            detailsContainer.innerHTML = data.details.map(d => `
+                <div class="flex justify-between py-2 border-b border-beige">
+                    <span class="text-charcoal-light">${d.label}</span>
+                    <span class="font-medium text-charcoal">${d.value}</span>
+                </div>
+            `).join('');
+            
+            // Location
+            const locationContainer = document.getElementById('property-location');
+            locationContainer.innerHTML = data.location.map(l => `
+                <div class="flex items-center py-2">
+                    <svg class="w-5 h-5 text-sand mr-3" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    <span class="text-charcoal">${l.text}</span>
+                </div>
+            `).join('');
+            
+            // Show modal
+            propertyModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Change Property Image
+        function changePropertyImage(index) {
+            currentImageIndex = index;
+            document.getElementById('property-main-image').src = currentPropertyImages[index];
+            
+            // Update thumbnail active states
+            document.querySelectorAll('.gallery-thumbnail').forEach((thumb, i) => {
+                if (i === index) {
+                    thumb.classList.add('active', 'ring-2', 'ring-charcoal');
+                    thumb.classList.remove('opacity-60');
+                } else {
+                    thumb.classList.remove('active', 'ring-2', 'ring-charcoal');
+                }
+            });
+        }
+        
+        // Close Property Modal Function
+        function closePropertyModal() {
+            propertyModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        // Add click listeners to property cards
+        document.querySelectorAll('.property-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const propertyName = this.querySelector('h3').textContent;
+                openPropertyModal(propertyName);
+            });
+        });
+        
+        // Close property modal events
+        propertyModalClose.addEventListener('click', closePropertyModal);
+        propertyModalBackdrop.addEventListener('click', closePropertyModal);
+        propertyScheduleBtn.addEventListener('click', closePropertyModal);
+        
+        // All Properties Data
+        const allPropertiesData = [
+            {
+                id: 1,
+                title: 'Modern Estate in Beverly Hills',
+                location: 'Beverly Hills',
+                address: '1247 Summit Drive',
+                price: 4250000,
+                priceFormatted: '$4,250,000',
+                beds: 5,
+                baths: 6,
+                sqft: 8500,
+                sqftFormatted: '8,500',
+                type: 'Single Family',
+                year: 2019,
+                badge: 'Featured',
+                badgeColor: 'bg-charcoal text-white',
+                image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80'
+            },
+            {
+                id: 2,
+                title: 'Contemporary Pacific Palisades',
+                location: 'Pacific Palisades',
+                address: '892 Ocean View Lane',
+                price: 3875000,
+                priceFormatted: '$3,875,000',
+                beds: 4,
+                baths: 5,
+                sqft: 6200,
+                sqftFormatted: '6,200',
+                type: 'Single Family',
+                year: 2021,
+                badge: 'New Listing',
+                badgeColor: 'bg-sand text-charcoal',
+                image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80'
+            },
+            {
+                id: 3,
+                title: 'Bel Air Architectural Masterpiece',
+                location: 'Bel Air',
+                address: '10550 Bellagio Road',
+                price: 7950000,
+                priceFormatted: '$7,950,000',
+                beds: 7,
+                baths: 9,
+                sqft: 12000,
+                sqftFormatted: '12,000',
+                type: 'Estate',
+                year: 2018,
+                badge: '',
+                badgeColor: '',
+                image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80'
+            },
+            {
+                id: 4,
+                title: 'Malibu Beachfront Paradise',
+                location: 'Malibu',
+                address: '21456 Pacific Coast Hwy',
+                price: 15800000,
+                priceFormatted: '$15,800,000',
+                beds: 5,
+                baths: 6,
+                sqft: 4500,
+                sqftFormatted: '4,500',
+                type: 'Single Family',
+                year: 2020,
+                badge: 'Ocean Front',
+                badgeColor: 'bg-blue-500 text-white',
+                image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80'
+            },
+            {
+                id: 5,
+                title: 'Hollywood Hills View Estate',
+                location: 'Hollywood Hills',
+                address: '8834 Rising Glen Road',
+                price: 5450000,
+                priceFormatted: '$5,450,000',
+                beds: 4,
+                baths: 5,
+                sqft: 4200,
+                sqftFormatted: '4,200',
+                type: 'Single Family',
+                year: 2017,
+                badge: 'Stunning Views',
+                badgeColor: 'bg-purple-600 text-white',
+                image: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80'
+            },
+            {
+                id: 6,
+                title: 'Brentwood Family Estate',
+                location: 'Brentwood',
+                address: '456 Carmelina Avenue',
+                price: 6750000,
+                priceFormatted: '$6,750,000',
+                beds: 5,
+                baths: 6,
+                sqft: 6500,
+                sqftFormatted: '6,500',
+                type: 'Single Family',
+                year: 2019,
+                badge: 'Top Schools',
+                badgeColor: 'bg-green-600 text-white',
+                image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=80'
+            },
+            {
+                id: 7,
+                title: 'Beverly Hills Classic Mansion',
+                location: 'Beverly Hills',
+                address: '908 N Roxbury Drive',
+                price: 12500000,
+                priceFormatted: '$12,500,000',
+                beds: 6,
+                baths: 8,
+                sqft: 9200,
+                sqftFormatted: '9,200',
+                type: 'Estate',
+                year: 2015,
+                badge: 'Price Reduced',
+                badgeColor: 'bg-red-500 text-white',
+                image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80'
+            },
+            {
+                id: 8,
+                title: 'Malibu Cliff Estate',
+                location: 'Malibu',
+                address: '32850 Pacific Coast Hwy',
+                price: 11200000,
+                priceFormatted: '$11,200,000',
+                beds: 4,
+                baths: 5,
+                sqft: 5200,
+                sqftFormatted: '5,200',
+                type: 'Single Family',
+                year: 2021,
+                badge: 'New Listing',
+                badgeColor: 'bg-sand text-charcoal',
+                image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80'
+            },
+            {
+                id: 9,
+                title: 'Pacific Palisades Modern',
+                location: 'Pacific Palisades',
+                address: '1125 Chautauqua Blvd',
+                price: 4950000,
+                priceFormatted: '$4,950,000',
+                beds: 4,
+                baths: 5,
+                sqft: 4800,
+                sqftFormatted: '4,800',
+                type: 'Single Family',
+                year: 2022,
+                badge: 'Just Listed',
+                badgeColor: 'bg-charcoal text-white',
+                image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80'
+            }
+        ];
+        
+        // All Properties Modal Elements
+        const allPropertiesModal = document.getElementById('all-properties-modal');
+        const allPropertiesBackdrop = document.getElementById('all-properties-backdrop');
+        const allPropertiesClose = document.getElementById('all-properties-close');
+        const allPropertiesGrid = document.getElementById('all-properties-grid');
+        const propertiesCount = document.getElementById('properties-count');
+        const noProperties = document.getElementById('no-properties');
+        
+        // Filter Elements
+        const filterLocation = document.getElementById('filter-location');
+        const filterType = document.getElementById('filter-type');
+        const filterPrice = document.getElementById('filter-price');
+        const filterBeds = document.getElementById('filter-beds');
+        const filterSort = document.getElementById('filter-sort');
+        const filterReset = document.getElementById('filter-reset');
+        
+        // Render Properties
+        function renderProperties(properties) {
+            if (properties.length === 0) {
+                allPropertiesGrid.classList.add('hidden');
+                noProperties.classList.remove('hidden');
+                propertiesCount.textContent = 'No properties found';
+                return;
+            }
+            
+            allPropertiesGrid.classList.remove('hidden');
+            noProperties.classList.add('hidden');
+            propertiesCount.textContent = `Showing ${properties.length} ${properties.length === 1 ? 'property' : 'properties'}`;
+            
+            allPropertiesGrid.innerHTML = properties.map(p => `
+                <div class="property-card bg-white shadow-lg overflow-hidden group cursor-pointer" onclick="openPropertyFromAll('${p.title}')">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="${p.image}" alt="${p.title}" class="property-image w-full h-full object-cover transition-transform duration-700">
+                        ${p.badge ? `<div class="absolute top-4 left-4 ${p.badgeColor} px-3 py-1 text-sm">${p.badge}</div>` : ''}
+                        <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur px-4 py-2">
+                            <p class="font-display text-xl font-semibold">${p.priceFormatted}</p>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-display text-lg mb-1">${p.title}</h3>
+                        <p class="text-charcoal-light text-sm mb-3">${p.address}, ${p.location}</p>
+                        <div class="flex justify-between text-sm text-charcoal-light border-t border-beige pt-3">
+                            <span>${p.beds} Beds</span>
+                            <span>${p.baths} Baths</span>
+                            <span>${p.sqftFormatted} sqft</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Filter Properties
+        function filterProperties() {
+            let filtered = [...allPropertiesData];
+            
+            // Location filter
+            const location = filterLocation.value;
+            if (location) {
+                filtered = filtered.filter(p => p.location === location);
+            }
+            
+            // Type filter
+            const type = filterType.value;
+            if (type) {
+                filtered = filtered.filter(p => p.type === type);
+            }
+            
+            // Price filter
+            const price = filterPrice.value;
+            if (price) {
+                if (price === '0-3') {
+                    filtered = filtered.filter(p => p.price < 3000000);
+                } else if (price === '3-5') {
+                    filtered = filtered.filter(p => p.price >= 3000000 && p.price < 5000000);
+                } else if (price === '5-10') {
+                    filtered = filtered.filter(p => p.price >= 5000000 && p.price < 10000000);
+                } else if (price === '10+') {
+                    filtered = filtered.filter(p => p.price >= 10000000);
+                }
+            }
+            
+            // Beds filter
+            const beds = filterBeds.value;
+            if (beds) {
+                filtered = filtered.filter(p => p.beds >= parseInt(beds));
+            }
+            
+            // Sort
+            const sort = filterSort.value;
+            if (sort === 'price-high') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sort === 'price-low') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sort === 'newest') {
+                filtered.sort((a, b) => b.year - a.year);
+            } else if (sort === 'sqft') {
+                filtered.sort((a, b) => b.sqft - a.sqft);
+            } else {
+                // Featured first - properties with badges first
+                filtered.sort((a, b) => (b.badge ? 1 : 0) - (a.badge ? 1 : 0));
+            }
+            
+            renderProperties(filtered);
+        }
+        
+        // Reset Filters
+        function resetAllFilters() {
+            filterLocation.value = '';
+            filterType.value = '';
+            filterPrice.value = '';
+            filterBeds.value = '';
+            filterSort.value = 'featured';
+            filterProperties();
+        }
+        
+        // Open All Properties Modal
+        function openAllPropertiesModal() {
+            resetAllFilters();
+            allPropertiesModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Close All Properties Modal
+        function closeAllPropertiesModal() {
+            allPropertiesModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        // Open property detail from all properties grid
+        function openPropertyFromAll(title) {
+            closeAllPropertiesModal();
+            setTimeout(() => {
+                // Check if property exists in detailed data
+                if (propertyData[title]) {
+                    openPropertyModal(title);
+                } else {
+                    // For properties without detailed data, show alert
+                    alert('Full property details coming soon! Contact Alexandra for more information about ' + title);
+                }
+            }, 300);
+        }
+        
+        // Event Listeners for filters
+        filterLocation.addEventListener('change', filterProperties);
+        filterType.addEventListener('change', filterProperties);
+        filterPrice.addEventListener('change', filterProperties);
+        filterBeds.addEventListener('change', filterProperties);
+        filterSort.addEventListener('change', filterProperties);
+        filterReset.addEventListener('click', resetAllFilters);
+        
+        // Close modal events
+        allPropertiesClose.addEventListener('click', closeAllPropertiesModal);
+        allPropertiesBackdrop.addEventListener('click', closeAllPropertiesModal);
+        
+        // Update escape key handler
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (allPropertiesModal.classList.contains('active')) {
+                    closeAllPropertiesModal();
+                }
+                if (modal.classList.contains('active')) {
+                    closeNeighborhoodModal();
+                }
+                if (propertyModal.classList.contains('active')) {
+                    closePropertyModal();
+                }
+                if (bookCallModal.classList.contains('active')) {
+                    closeBookCallModal();
+                }
+            }
+        });
+        
+        // Book a Call Modal
+        const bookCallModal = document.getElementById('book-call-modal');
+        const bookCallBackdrop = document.getElementById('book-call-backdrop');
+        const bookCallClose = document.getElementById('book-call-close');
+        
+        // Calendar State
+        let currentDate = new Date();
+        let selectedDate = null;
+        let selectedTime = null;
+        let currentStep = 1;
+        
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        
+        // Time Slots
+        const morningSlots = ['9:00 AM', '9:30 AM', '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM'];
+        const afternoonSlots = ['12:00 PM', '12:30 PM', '1:00 PM', '1:30 PM', '2:00 PM', '2:30 PM', '3:00 PM', '3:30 PM', '4:00 PM', '4:30 PM'];
+        const eveningSlots = ['5:00 PM', '5:30 PM', '6:00 PM', '6:30 PM'];
+        
+        // Randomly disable some slots for realism
+        const disabledSlots = ['10:30 AM', '2:00 PM', '3:30 PM', '6:00 PM'];
+        
+        function openBookCallModal() {
+            currentStep = 1;
+            selectedDate = null;
+            selectedTime = null;
+            currentDate = new Date();
+            
+            updateStepIndicators();
+            showStep(1);
+            renderCalendar();
+            
+            bookCallModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeBookCallModal() {
+            bookCallModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            document.getElementById('current-month').textContent = `${monthNames[month]} ${year}`;
+            
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            const calendarDays = document.getElementById('calendar-days');
+            calendarDays.innerHTML = '';
+            
+            // Empty cells before first day
+            for (let i = 0; i < firstDay; i++) {
+                calendarDays.innerHTML += '<div class="p-2"></div>';
+            }
+            
+            // Days of month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const date = new Date(year, month, day);
+                const isDisabled = date < today || date.getDay() === 0; // Disable past dates and Sundays
+                const isSelected = selectedDate && date.getTime() === selectedDate.getTime();
+                
+                const dayClass = `calendar-day p-2 text-center cursor-pointer rounded ${isDisabled ? 'disabled text-charcoal-light' : 'text-charcoal hover:bg-beige'} ${isSelected ? 'selected' : ''}`;
+                
+                calendarDays.innerHTML += `
+                    <div class="${dayClass}" data-date="${date.toISOString()}" onclick="${isDisabled ? '' : `selectDate('${date.toISOString()}')`}">
+                        ${day}
+                    </div>
+                `;
+            }
+        }
+        
+        function selectDate(dateStr) {
+            selectedDate = new Date(dateStr);
+            renderCalendar();
+            document.getElementById('step-1-next').disabled = false;
+        }
+        
+        function renderTimeSlots() {
+            const dateStr = selectedDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+            document.getElementById('selected-date-display').textContent = dateStr;
+            
+            const renderSlots = (slots, containerId) => {
+                const container = document.getElementById(containerId);
+                container.innerHTML = slots.map(time => {
+                    const isDisabled = disabledSlots.includes(time);
+                    const isSelected = selectedTime === time;
+                    return `
+                        <button type="button" 
+                                class="time-slot p-3 border border-beige text-center text-sm font-medium ${isDisabled ? 'disabled' : ''} ${isSelected ? 'selected' : ''}"
+                                ${isDisabled ? 'disabled' : `onclick="selectTime('${time}')"`}>
+                            ${time}
+                        </button>
+                    `;
+                }).join('');
+            };
+            
+            renderSlots(morningSlots, 'morning-slots');
+            renderSlots(afternoonSlots, 'afternoon-slots');
+            renderSlots(eveningSlots, 'evening-slots');
+        }
+        
+        function selectTime(time) {
+            selectedTime = time;
+            renderTimeSlots();
+            document.getElementById('step-2-next').disabled = false;
+        }
+        
+        function showStep(step) {
+            currentStep = step;
+            
+            document.querySelectorAll('.booking-step').forEach(s => s.classList.remove('active'));
+            document.getElementById(`booking-step-${step}`).classList.add('active');
+            
+            updateStepIndicators();
+            
+            if (step === 2) {
+                renderTimeSlots();
+            }
+            
+            if (step === 3) {
+                const dateStr = selectedDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+                document.getElementById('booking-summary-date').textContent = dateStr;
+                document.getElementById('booking-summary-time').textContent = `${selectedTime} PT - 30 minute call`;
+            }
+        }
+        
+        function updateStepIndicators() {
+            for (let i = 1; i <= 3; i++) {
+                const indicator = document.getElementById(`step-${i}-indicator`);
+                indicator.classList.remove('active', 'completed');
+                
+                if (i < currentStep) {
+                    indicator.classList.add('completed');
+                    indicator.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>';
+                } else if (i === currentStep) {
+                    indicator.classList.add('active');
+                    indicator.textContent = i;
+                } else {
+                    indicator.textContent = i;
+                }
+            }
+        }
+        
+        // Navigation buttons
+        document.getElementById('prev-month').addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar();
+        });
+        
+        document.getElementById('next-month').addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar();
+        });
+        
+        document.getElementById('step-1-next').addEventListener('click', () => showStep(2));
+        document.getElementById('step-2-next').addEventListener('click', () => showStep(3));
+        document.getElementById('step-2-back').addEventListener('click', () => showStep(1));
+        document.getElementById('step-3-back').addEventListener('click', () => showStep(2));
+        
+        // Booking Form Submission
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('booking-email').value;
+            const dateStr = selectedDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+            
+            document.getElementById('confirmation-date').textContent = dateStr;
+            document.getElementById('confirmation-time').textContent = `${selectedTime} PT`;
+            document.getElementById('confirmation-email').textContent = email;
+            
+            showStep(4);
+            
+            // Update step indicators to show all complete
+            for (let i = 1; i <= 3; i++) {
+                const indicator = document.getElementById(`step-${i}-indicator`);
+                indicator.classList.remove('active');
+                indicator.classList.add('completed');
+                indicator.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>';
+            }
+        });
+        
+        document.getElementById('close-booking').addEventListener('click', closeBookCallModal);
+        
+        // Close modal events
+        bookCallClose.addEventListener('click', closeBookCallModal);
+        bookCallBackdrop.addEventListener('click', closeBookCallModal);
+        
+        // Privacy Policy Modal
+        const privacyModal = document.getElementById('privacy-modal');
+        
+        function openPrivacyModal() {
+            privacyModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closePrivacyModal() {
+            privacyModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        // Terms of Service Modal
+        const termsModal = document.getElementById('terms-modal');
+        
+        function openTermsModal() {
+            termsModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeTermsModal() {
+            termsModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        // Update escape key handler for legal modals
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (privacyModal.classList.contains('active')) {
+                    closePrivacyModal();
+                }
+                if (termsModal.classList.contains('active')) {
+                    closeTermsModal();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
